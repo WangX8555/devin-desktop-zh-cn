@@ -1,6 +1,7 @@
 # Devin Desktop 简体中文补丁
 
 [![Release](https://img.shields.io/github/v/release/WangX8555/devin-desktop-zh-cn)](https://github.com/WangX8555/devin-desktop-zh-cn/releases/latest)
+[![Tests](https://github.com/WangX8555/devin-desktop-zh-cn/actions/workflows/test.yml/badge.svg)](https://github.com/WangX8555/devin-desktop-zh-cn/actions/workflows/test.yml)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Locale](https://img.shields.io/badge/locale-zh--CN-red)
