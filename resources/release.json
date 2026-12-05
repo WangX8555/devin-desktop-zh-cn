@@ -1,0 +1,11 @@
+{
+  "repo": "devin-zh-fusion",
+  "release": "1.0.0",
+  "channel": "stable",
+  "testedDevinVersions": [
+    "3.16.16"
+  ],
+  "testedKernelVersions": [
+    "1.141.2"
+  ]
+}

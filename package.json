@@ -1,0 +1,16 @@
+{
+  "name": "devin-desktop-zh-cn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Devin Desktop 简体中文补丁 / Simplified Chinese localization patch for Devin Desktop (Windows, macOS, Linux)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node tests/run-tests.mjs",
+    "verify": "node tools/verify-install.mjs",
+    "patch": "node tools/patch-webapp.mjs",
+    "restore": "node tools/patch-webapp.mjs --restore"
+  }
+}

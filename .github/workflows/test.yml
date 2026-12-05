@@ -1,0 +1,30 @@
+name: regression tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Node regression tests
+        run: node tests/run-tests.mjs
+      - name: PowerShell entrypoint parse test
+        shell: powershell
+        run: |
+          $entry = Get-Item './Devin-*.ps1' | Select-Object -First 1
+          if (-not $entry) { throw 'PowerShell entrypoint not found' }
+          $err = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($entry.FullName, [ref]$null, [ref]$err)
+          if ($err) { $err | Format-List *; exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File $entry.FullName -Help

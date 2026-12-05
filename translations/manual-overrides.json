@@ -1,0 +1,19 @@
+{
+  "What you pay for Devin to check CI status and read CI logs after a session opens its first pull request, including cloud compute while those checks run.\nIf this share looks high, speed up slow CI and fix flaky checks so Devin spends less time waiting on them.": "在会话打开第一个 PR 后，Devin 检查 CI 状态并读取 CI 日志所产生的费用，包括这些检查运行期间的云端算力。\n如果此项占比偏高，加快缓慢的 CI 并修复不稳定的检查，让 Devin 减少等待时间。",
+  "This week I opened 3 pull requests that remove 1,240 lines nothing uses, including the old billing export. Tests pass and no callers remain. I left legacy_webhooks.py alone because a cron job calls it by name.": "本周我打开了 3 个 PR，删除了 1,240 行无人使用的代码，包括旧的计费导出。测试通过且没有残留调用方。我没有动 legacy_webhooks.py，因为有一个 cron 任务按名称调用它。",
+  "Moving to the new payments API: 31 of 48 pull requests merged, none rolled back. The refunds batch is blocked because its webhook tests need a sandbox key. Add the key and the last 17 can ship by Friday.": "迁移到新的支付 API：48 个 PR 已合并 31 个，无回滚。退款批次被阻塞，因为其 Webhook 测试需要沙箱密钥。补上密钥后，剩余 17 个可在周五前交付。",
+  "Tested PR #4950 in Chrome. Signup and password reset passed, but checkout failed: the Pay button stays disabled after adding a coupon. The video and a screenshot of the failure are on the pull request.": "已在 Chrome 中测试 PR #4950。注册和密码重置通过，但结账失败：添加优惠券后“支付”按钮一直保持禁用。失败过程的视频和截图已附在 PR 上。",
+  "This month I opened 5 small pull requests: one patches a high-severity CVE in axios, two remove flags that reached 100% of users, and two replace deprecated APIs. Each shows the passing tests and why it's safe to merge.": "本月我打开了 5 个小型 PR：一个修补 axios 中的高危 CVE，两个移除已覆盖 100% 用户的特性开关，两个替换已弃用的 API。每个都附上了通过的测试以及可以安全合并的原因。",
+  "Finds bugs, polish, performance and refactoring work in the product area you name and opens one small pull request for each, with proof that it works. It learns from what you merge and close, and keeps your review queue filled.": "在你指定的产品领域中发现 bug、打磨点、性能和重构工作，并为每项打开一个小型 PR，同时附上其有效的证据。它会从你合并和关闭的 PR 中学习，让你的评审队列始终保持充实。",
+  "Autoapprover is for repositories that require an approving review before merging. It approves the enrolled pull requests that are safe to merge without a person, so reviewers only see the rest. Its approval counts as one approving review from Devin, not as a code owner review, and it never merges on its own.": "Autoapprover 面向合并前需要批准评审的仓库。它会批准已加入且无需人工即可安全合并的 PR，让评审者只看到其余的。它的批准算作来自 Devin 的一次批准评审，而不是代码所有者评审，且它绝不会自行合并。",
+  "Find vulnerabilities in your codebase and understand what they could lead to. Devin Security helps you prioritize the most critical findings, investigate the risks, and turn fixes into pull requests ready for review.": "在你的代码库中发现漏洞并了解它们可能导致的后果。Devin Security 帮助你确定最关键发现的优先级、调查风险，并将修复转化为可供评审的 PR。",
+  "For Devin to react to failed pipelines on its pull requests, and to use build automations, also create a subscription for <strong>Build completed</strong> with resource version <strong>2.0</strong> (the default).": "要让 Devin 对其 PR 上失败的流水线做出反应并使用构建自动化，还需为 <strong>Build completed</strong> 创建订阅，资源版本为 <strong>2.0</strong>（默认）。",
+  "Can run Unified sessions on this outpost, change its settings, manage its worker credentials, and delete it": "可在此 Outpost 上运行 Unified 会话、更改其设置、管理其工作凭据并删除它",
+  "An outpost without its own worker credential is served by nobody after conversion until you create one for it.": "转换后，没有自身工作凭据的 Outpost 在你为其创建凭据前将无法运行。",
+  "Turning this on starts a build for every organization that can use this outpost; each gets its own image.": "开启此项会为每个可使用此 Outpost 的组织启动一次构建；每个组织获得自己的镜像。",
+  "This organization or environment can no longer use the outpost, so its builds no longer produce an image here.": "此组织或环境无法再继续使用此 Outpost，因此其构建不再在此生成镜像。",
+  "Last build that produced a snapshot sessions can boot from. Builds that completed with failed steps count.": "上次生成可供会话启动的快照的构建。已完成但带有失败步骤的构建也计入。",
+  "Last build ({{status}})": "上次构建（{{status}}）",
+  "All added repositories passed their last build.": "所有已添加的仓库都通过了上次构建。",
+  "reviewer": "评审者"
+}

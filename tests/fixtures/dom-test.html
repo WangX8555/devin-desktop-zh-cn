@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Devin ZH DOM Test</title>
+</head>
+<body>
+<!-- DOM 翻译引擎测试页: 静态文案 + 动态渲染 + 排除区 -->
+<div id="app" class="devin-app-root">
+  <button id="b1">New Session</button>
+  <button id="b2">Settings</button>
+  <span title="View details">hover me</span>
+  <input placeholder="Search sessions...">
+  <div aria-label="Close dialog">x</div>
+  <div id="dynamic"></div>
+  <div id="model-thinking">Thinking</div>
+  <div id="permission-desc">Auto-approve all tool calls unless your organization's policy requires approval</div>
+  <div id="supercomplete">Supercomplete</div>
+  <div id="google-agent">Google’s AI coding agent</div>
+  <div id="snowflake-agent">Snowflake’s Cortex Code coding agent</div>
+  <div class="streamdown">This is user content, should NOT translate even if it says New Session</div>
+  <div class="monaco-editor">Editor content New Session should not translate</div>
+</div>
+<script>
+// 模拟 React 异步渲染
+setTimeout(() => {
+  document.getElementById('dynamic').innerHTML = '<button>Save changes</button><span>Loading...</span>';
+}, 1500);
+setInterval(() => {
+  const el = document.createElement('div');
+  el.textContent = 'Retry';
+  el.id = 'later';
+  if (!document.getElementById('later')) document.getElementById('app').appendChild(el);
+}, 3000);
+</script>
+</body>
+</html>

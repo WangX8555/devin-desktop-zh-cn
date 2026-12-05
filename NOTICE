@@ -1,0 +1,21 @@
+devin-zh-fusion
+Copyright (c) 2026 devin-zh-fusion contributors
+
+This community project includes or derives localized resources and implementation ideas from:
+
+1. murasakikaoru/devin-desktop-zh-cn
+   https://github.com/murasakikaoru/devin-desktop-zh-cn
+   MIT License
+
+2. blcj114514/devin-zh
+   https://github.com/blcj114514/devin-zh
+   MIT License
+
+3. kiro-language-pack
+   MIT License. The kernel language pack includes localized string resources
+   derived from microsoft/vscode-loc, which is also distributed under the MIT License.
+
+"Devin", "Windsurf", "Visual Studio Code", and related product names are
+trademarks of their respective owners. This repository is an independent,
+community-maintained localization patch and is not affiliated with, endorsed
+by, or sponsored by Cognition, Microsoft, or Amazon.

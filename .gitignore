@@ -1,0 +1,33 @@
+# Local machine state and backups
+backups/
+.state/
+logs/
+*.log
+
+# Translation fleet scratch space, local models and temporary artifacts
+work/
+
+# Generated extension archive; pack/ is the canonical source used by the installer
+devin-language-pack-*.vsix
+pack-src/
+pack/translations/zh-tw/
+
+# Local handoff/session notes and legacy duplicate reports
+STATE.md
+TECH-REPORT.md
+
+# Local secrets and temporary audit/helper scripts
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+tools/_tmp*
+translations/dom-dict-seed.json
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
