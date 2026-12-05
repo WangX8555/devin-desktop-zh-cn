@@ -1,5 +1,6 @@
 # Devin Desktop 简体中文补丁
 
+[![Release](https://img.shields.io/github/v/release/WangX8555/devin-desktop-zh-cn)](https://github.com/WangX8555/devin-desktop-zh-cn/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Locale](https://img.shields.io/badge/locale-zh--CN-red)
@@ -72,7 +73,7 @@ Windows 双击 `install-windows.bat` 或 `Devin-chinese.cmd` 一键安装；macO
 
 ### 安装步骤
 
-1. 下载或克隆本仓库，保持目录结构完整。
+1. 打开 [最新 Release](https://github.com/WangX8555/devin-desktop-zh-cn/releases/latest)，下载 `Source code (zip)` 并解压；也可以克隆本仓库。请保持目录结构完整。
 2. 完全退出正在运行的 Devin。
 3. 双击 `install-windows.bat` 或 `Devin-chinese.cmd`。
 4. 在菜单中选择 `1`：安装/修复中文补丁并重启 Devin。
@@ -389,6 +390,7 @@ translations/
 pack/                        内核中文语言包源码
 tests/                       自动化回归测试
 docs/TECHNICAL.md            技术文档
+docs/RELEASING.md            维护者发布流程
 ```
 
 更多实现细节见 [docs/TECHNICAL.md](docs/TECHNICAL.md)。
