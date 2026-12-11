@@ -30,8 +30,8 @@ const ZH_ENTRY_RE = /\{code:(['"`])zh\1,label:(['"`])简体中文\2/;
 const DEFAULT_EN_RE = /localStorage\.getItem\(([\w$]+)\)\|\|(['"`])en\2/g;
 const DEFAULT_ZH_RE = /localStorage\.getItem\(([\w$]+)\)\|\|(['"`])zh\2/;
 const GATE_RE = /if\(!([A-Za-z_$][\w$]*)\)\{([A-Za-z_$][\w$]*)\((['"`])en\3\);return\}/;
-const RENDER_READY_ANCHOR = 'l.ready.then(()=>{';
-const RENDER_READY_PATCHED = 'l.ready.then(async()=>{Y.isInitialized||await new Promise(e=>{let t=Date.now(),n=setInterval(()=>{(Y.isInitialized||Date.now()-t>1500)&&(clearInterval(n),e())},10)});';
+const RENDER_READY_RE = /([A-Za-z_$][\w$]*)\.ready\.then\(\(\)=>\{/;
+const RENDER_READY_WAIT_RE = /[A-Za-z_$][\w$]*\.ready\.then\(async\(\)=>\{[A-Za-z_$][\w$]*\.isInitialized\|\|await new Promise/;
 const RENDER_READY_PATCHED_V1 = 'l.ready.then(async()=>{Y.isInitialized||await Promise.race([new Promise(e=>(Y.once??Y.on).call(Y,`initialized`,e)),new Promise(e=>setTimeout(e,1500))]);';
 
 function log(...a) { console.log('[patch]', ...a); }
@@ -62,6 +62,36 @@ function flatMap(o, prefix = '', out = {}) {
     else if (v && typeof v === 'object') flatMap(v, p, out);
   }
   return out;
+}
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function renderReadyReplacement(readyVar, i18nAlias) {
+  return `${readyVar}.ready.then(async()=>{${i18nAlias}.isInitialized||await new Promise(e=>{let t=Date.now(),n=setInterval(()=>{(${i18nAlias}.isInitialized||Date.now()-t>1500)&&(clearInterval(n),e())},10)});`;
+}
+function parseExportAliases(source) {
+  const matches = [...source.matchAll(/export\{([^}]+)\}/g)];
+  const body = matches.length ? matches[matches.length - 1][1] : '';
+  const out = new Map();
+  for (const part of body.split(',')) {
+    const m = part.trim().match(/^([A-Za-z_$][\w$]*)(?:\s+as\s+([A-Za-z_$][\w$]*))?$/);
+    if (m) out.set(m[1], m[2] || m[1]);
+  }
+  return out;
+}
+function findI18nextIndexAlias(menu, idx, menuChunk) {
+  const init = menu.match(/([A-Za-z_$][\w$]*)\.use\([A-Za-z_$][\w$]*\)\.init\(\{resources:t,/);
+  if (!init) return null;
+  const exported = parseExportAliases(menu).get(init[1]);
+  if (!exported) return null;
+  const importRe = new RegExp(`import\\{([^}]+)\\}from["']\\.\\/${escapeRegExp(menuChunk)}["']`);
+  const imported = idx.match(importRe);
+  if (!imported) return null;
+  for (const part of imported[1].split(',')) {
+    const m = part.trim().match(/^([A-Za-z_$][\w$]*)(?:\s+as\s+([A-Za-z_$][\w$]*))?$/);
+    if (m && m[1] === exported) return m[2] || m[1];
+  }
+  return null;
 }
 
 function findDevinRoot() {
@@ -380,18 +410,23 @@ function applyPatches() {
 
   {
     let idxReady = fs.readFileSync(indexPath, 'utf8');
-    if (idxReady.includes(RENDER_READY_PATCHED)) {
+    if (RENDER_READY_WAIT_RE.test(idxReady)) {
       log('P7 已存在, 跳过');
     } else if (idxReady.includes(RENDER_READY_PATCHED_V1)) {
-      idxReady = idxReady.replace(RENDER_READY_PATCHED_V1, RENDER_READY_PATCHED);
+      idxReady = idxReady.replace(RENDER_READY_PATCHED_V1, renderReadyReplacement('l', 'Y'));
       writeTarget(indexPath, idxReady);
       log('P7 完成: initialized 事件等待已改为状态轮询');
-    } else if (!idxReady.includes(RENDER_READY_ANCHOR) || !idxReady.includes('zf as Y')) {
-      log('P7 锚点未找到: 首个 root render 或 i18next 导入结构变化, 跳过');
     } else {
-      idxReady = idxReady.replace(RENDER_READY_ANCHOR, RENDER_READY_PATCHED);
-      writeTarget(indexPath, idxReady);
-      log('P7 完成: 首个 root render 将等待 i18next initialized');
+      const menuNow = fs.readFileSync(menuPath, 'utf8');
+      const i18nAlias = findI18nextIndexAlias(menuNow, idxReady, menuChunk);
+      const anchor = idxReady.match(RENDER_READY_RE);
+      if (!anchor || !i18nAlias) {
+        log(`P7 锚点未找到: 首个 root render 或 i18next 导入结构变化, 跳过 (anchor=${Boolean(anchor)}, i18nAlias=${i18nAlias || 'missing'})`);
+      } else {
+        idxReady = idxReady.replace(anchor[0], renderReadyReplacement(anchor[1], i18nAlias));
+        writeTarget(indexPath, idxReady);
+        log('P7 完成: 首个 root render 将等待 i18next initialized');
+      }
     }
   }
 
@@ -481,7 +516,7 @@ async function verifyPatches() {
     result.checks.eagerZhResources = menu.startsWith(ZH_STATIC_IMPORTS)
       && menu.includes('zh:{translation:__devinZhFusion,review:__devinZhReview}')
       && menu.includes('resources:t,lng:`zh`,fallbackLng:`en`');
-    result.checks.renderWaitsI18n = idx.includes(RENDER_READY_PATCHED);
+    result.checks.renderWaitsI18n = RENDER_READY_WAIT_RE.test(idx);
     const domPath = path.join(ASSETS, DOM_CHUNK);
     result.checks.inlineDom = SKIP_INLINE_DOM || (idx.startsWith(DOM_IMPORT) && fs.existsSync(domPath));
     if (!SKIP_INLINE_DOM && fs.existsSync(domPath)) {

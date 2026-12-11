@@ -4,7 +4,7 @@
 
 ## 1. 背景与逆向结论
 
-新版 Devin Desktop（当前实测 Devin 3.16.16 / 内核 1.141.2）不再是单纯的 Electron + React 静态页面。安装目录中存在两个相互关联的界面层：
+新版 Devin Desktop（当前实测 Devin 3.17.16 / 内核 1.141.2）不再是单纯的 Electron + React 静态页面。安装目录中存在两个相互关联的界面层：
 
 ```text
 D:\Devin\
@@ -162,7 +162,7 @@ import"./chunk-zh-dom-injector.js";
   "backedUpAt": "...",
   "source": "current|legacy project backup",
   "product": {
-    "executableVersion": "3.16.16",
+    "executableVersion": "3.17.16",
     "kernelVersion": "1.141.2"
   }
 }

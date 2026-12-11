@@ -33,7 +33,7 @@ function parseIds(spec) {
 function sig(s) {
   const vars = (s.match(/\{\{[^}]+\}\}/g) || []).sort().join('|');
   const nests = (s.match(/\$t\([^)]+\)/g) || []).sort().join('|');
-  const tags = (s.match(/<\/?\d+\s*\/?>/g) || []).sort().join('|');
+  const tags = (s.match(/<\/?[A-Za-z0-9][A-Za-z0-9_-]*\s*\/?>/g) || []).sort().join('|');
   return vars + '#' + nests + '#' + tags;
 }
 function shouldCopy(src) {
@@ -42,7 +42,7 @@ function shouldCopy(src) {
   const stripped = t
     .replace(/\{\{[^{}]+\}\}/g, '')
     .replace(/\$t\([^)]+\)/g, '')
-    .replace(/<\/?\d+\s*\/?>/g, '')
+    .replace(/<\/?[A-Za-z0-9][A-Za-z0-9_-]*\s*\/?>/g, '')
     .replace(/[+\-–—*/%#@()[\]{}<>.,;:!?"'…\s]/g, '');
   if (!/[A-Za-z]/.test(stripped)) return true;
   if (/^`[^`]+`$/.test(t)) return true;
@@ -79,7 +79,7 @@ const seed = loadJson(path.join(WORK, 'seed-zh.json'), {});
 const systemPrompt = `你是 Devin Desktop 的专业简体中文本地化译员。把用户给出的英文 UI 文案数组逐条翻译成简体中文。
 硬性规则：
 1. 输出且只输出一个合法 JSON 对象，格式为 {"translations":["译文1","译文2"]}；translations 的数量和顺序必须与输入数组完全一致；不要输出解释、Markdown 或代码围栏。
-2. {{var}} 占位符、$t(key)、<0>...</0>、<1/> 等结构必须原样保留，变量名和标签序号不得翻译或改动。
+2. {{var}} 占位符、$t(key)、<0>...</0>、<1/>、<mention>...</mention> 等结构必须原样保留，变量名和标签名/序号不得翻译或改动。
 3. 品牌/产品/技术名保留英文：Devin, Agent, Agents, subagent, MCP, ACP, API, CLI, IDE, PR, CI, CD, SSH, SSO, OAuth, JSON, YAML, URL, UUID, SWE-2, Claude, GitHub, GitLab, Slack, DeepWiki, Codemap, Lifeguard, Windsurf, Linear, Jira, Vercel, AWS, Azure, GCP, Webhook, Editor。
 4. 术语统一：session=会话，automation=自动化，repository/repo=仓库，review=评审，snapshot=快照，workspace=工作区，organization=组织，plugin=插件，skill=技能，hook=钩子，memory=记忆，prompt=提示词，context=上下文，token=token，credits/ACU=额度，quota=配额，billing=计费，plan=套餐，usage=用量，integration=集成，pipeline=流水线，deployment=部署，secret=机密，permission=权限，notification=通知，inbox=收件箱，queue=队列，stacked PR=堆叠 PR，diff=差异，commit=提交，branch=分支，merge=合并，terminal=终端，tab=标签页，panel=面板，sidebar=侧栏，transcript=对话记录，template=模板，blueprint=蓝图，insight=洞察，dashboard=仪表板。
 5. 命令名、配置键、事件名、snake_case/camelCase 标识符、路径、URL、纯数字、纯标点原样保留。
@@ -163,7 +163,7 @@ function repairSignature(src, zh) {
     if (missing.length) out += (out.endsWith(' ') ? '' : ' ') + missing.join(' ');
   }
   if (need[2] !== got[2]) {
-    const missing = (src.match(/<\/?\d+\s*\/?>/g) || []).filter(v => !out.includes(v));
+    const missing = (src.match(/<\/?[A-Za-z0-9][A-Za-z0-9_-]*\s*\/?>/g) || []).filter(v => !out.includes(v));
     if (missing.length) out += (out.endsWith(' ') ? '' : ' ') + missing.join('');
   }
   return out;

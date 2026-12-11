@@ -1,6 +1,6 @@
 {
   "name": "devin-desktop-zh-cn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Devin Desktop 简体中文补丁 / Simplified Chinese localization patch for Devin Desktop (Windows, macOS, Linux)",

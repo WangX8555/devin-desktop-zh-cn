@@ -107,7 +107,7 @@ console.log('review coverage:', rRes.hit, '/', rRes.hit + rRes.miss, '=', (100 *
 console.log('签名不符(占位符/标签)条数:', sigMismatch);
 if (sigMismatchSample.length) console.log('样本:', JSON.stringify(sigMismatchSample.slice(0, 3), null, 1));
 
-fs.writeFileSync(path.join(ROOT, 'translations', 'zh-translation.json'), JSON.stringify(unflat(tRes.flat)));
+fs.writeFileSync(path.join(ROOT, 'translations', 'zh-translation.json'), JSON.stringify(unflat(tRes.flat), null, 2));
 fs.writeFileSync(path.join(ROOT, 'translations', 'zh-review.json'), JSON.stringify(unflat(rRes.flat)));
 console.log('WROTE translations/zh-translation.json + zh-review.json');
 

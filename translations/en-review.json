@@ -1,4 +1,74 @@
 {
+ "checkDetails": {
+  "autoapprover": "Autoapprover",
+  "humanReviewRecommended": "Human review recommended",
+  "noHumanReviewRecommended": "No human review recommended",
+  "ownerRequirementsApply": "Code owner requirements apply independently of this recommendation",
+  "authorIsOwner": "Author is a code owner",
+  "waitingForOwner": "Awaiting {{owner}}",
+  "reviewNeeded": "Review needed",
+  "addressOwnerFeedback": "Address the changes requested by {{owners, list}}, then request another review",
+  "checkReviewerRequirements": "See the Autoapprover comment for reviewer requirements",
+  "authorOwnerExplanation": "The author owns this area. No additional code owner approval is needed.",
+  "approvedBy": "Approved by {{owners, list}}",
+  "currentReviewerSetting": "Current reviewer setting: {{condition}}",
+  "passedWithOutstandingOwners": "This check passed without waiting for every requested owner approval.",
+  "areasUnavailable": "No area-level details were recorded. Whether owned files changed is unknown.",
+  "reviewerPassWhenFinished": "Passes when this reviewer finishes. Open findings do not block this check.",
+  "reviewerPassWhenCommentsResolved": "Passes when this reviewer’s posted comments are resolved. Findings without comments do not block this check.",
+  "reviewerPassWhenFindingsResolved": "Passes when all of this reviewer’s findings are resolved.",
+  "noReviewNeeded": "No owner review needed",
+  "duration": "Duration",
+  "durationSeconds": "{{seconds, number}} s",
+  "status": {
+   "success": "Check passed",
+   "failure": "Failed",
+   "pending": "Pending",
+   "neutral": "Skipped"
+  },
+  "runStatus": {
+   "pending": "Queued",
+   "running": "Running",
+   "completed": "Completed",
+   "failed": "Failed",
+   "skipped": "Skipped"
+  },
+  "unavailable": "Status unavailable",
+  "title": "Check details",
+  "close": "Close",
+  "rerun": "Rerun",
+  "ownersFailed": "Code owners couldn’t finish, so this pull request has no result yet.",
+  "rerunConflict": "Couldn’t rerun: the pull request has new commits or a review is in progress.",
+  "rerunFailed": "Couldn’t rerun this check.",
+  "rerunOff": "Couldn’t rerun: the Autoapprover is turned off for this pull request.",
+  "loading": "Loading check details",
+  "detailsUnavailable": "Details aren’t available for this check. Close this dialog and try again.",
+  "unowned": "No code owner",
+  "changesRequested": "Changes requested",
+  "approved": "Approved",
+  "ownersPending": "Code owners are still being evaluated. Approval requests will appear here when ready.",
+  "run": "Reviewer run",
+  "openFindings": "Findings",
+  "count": "{{count, number}}",
+  "spendLimit": "This reviewer did not run because its spending limit was reached.",
+  "dismissed": "Dismissed",
+  "resolved": "Resolved",
+  "open": "Open",
+  "findingsPending": "This reviewer is still running. Findings will appear when ready.",
+  "noFindings": "This reviewer has no findings.",
+  "requestReview": "Request review",
+  "openProfile": "Open profile on {{provider}}",
+  "moreOwners": "+{{count, number}} more",
+  "areasNeedOwner_one": "{{count, number}} of {{total, number}} areas needs a code owner.",
+  "areasNeedOwner_other": "{{count, number}} of {{total, number}} areas need a code owner.",
+  "areas_one": "{{count, number}} area",
+  "areas_other": "{{count, number}} areas",
+  "otherAreaCount_one": "{{count, number}} other area",
+  "otherAreaCount_other": "{{count, number}} other areas",
+  "areaOwners": "Owners",
+  "areaWhy": "Why",
+  "areaFiles": "Files · {{count, number}}"
+ },
  "guide": {
   "step": "Part {{number}} of {{total}}",
   "previousPart": "Previous part",
@@ -103,11 +173,14 @@
  "ide": {
   "workingTree": "working tree",
   "openingDiff": "Opening diff…",
+  "opening": "Opening…",
+  "stillOpening": "Still opening…",
   "viewFile": "View file",
   "showFullFile": "Show full file",
   "collapseUnchanged": "Collapse unchanged regions",
   "showSideBySideDiff": "Show side-by-side diff",
-  "showStackedDiff": "Show stacked diff"
+  "showStackedDiff": "Show stacked diff",
+  "openFailed": "This file can't be opened."
  },
  "landmarks": {
   "reviewSidebar": "Pull request review navigation"
@@ -189,6 +262,9 @@
   "securityReview": "Security review",
   "spinningUpAgent": "Spinning up agent",
   "finalizing": "Finalizing",
+  "generatingSmartDiffs": "Generating smart diffs",
+  "proposedSkipReview": "Proposed skipping the review",
+  "checkingSkipReview": "Checking whether the review can be skipped",
   "thinking": "Thinking...",
   "done": "Done",
   "failed": "Failed",
@@ -361,6 +437,7 @@
  },
  "headerActions": {
   "prAndSessionLinks": "Pull request and session links",
+  "scrollToTop": "Scroll to top",
   "collapseSidebar": "Collapse sidebar",
   "expandSidebar": "Expand sidebar",
   "signIn": "Sign in",
@@ -424,6 +501,7 @@
   "reviewThisPr": "review this pull request",
   "savingCommentChanges": "Saving comment changes...",
   "searchComments": "Search comments",
+  "bot": "{{botName}}",
   "session": "Session",
   "submit": "Submit",
   "submitting": "Submitting",
@@ -431,7 +509,7 @@
   "unresolvedComments": "Unresolved comments",
   "writeComment": "Write a comment",
   "writeYourReview": "Write your review",
-  "goToSession": "Go to session",
+  "openSession": "Open session",
   "goToSlackThread": "Go to Slack thread",
   "runAnalysisOnLatest": "Run analysis on latest",
   "reviewTrigger": "Analysis trigger",
@@ -491,6 +569,7 @@
   "restoreAccess": "Restore access",
   "convertToDraft": "Convert to draft",
   "reviewDraft": "Review draft",
+  "analyzeDraft": "Analyze draft",
   "closePullRequest": "Close pull request",
   "prMerging": "PR Merging",
   "mergeThisPr": "merge this pull request",
@@ -503,6 +582,8 @@
   "draftCannotMerge": "Draft PRs cannot be merged",
   "changesRequested": "Changes have been requested",
   "blockedByBranchProtection": "Blocked by branch protection",
+  "conversationsMustBeResolved": "Unresolved conversations",
+  "removedFromMergeQueue": "Removed from merge queue",
   "branchOutOfDate": "Branch is out of date",
   "updateBranch": "Update branch",
   "notReadyToMerge": "Not ready to merge",
@@ -696,6 +777,10 @@
    "title": "What language should Devin's review comments use?",
    "viewAllSettings": "Edit in settings"
   },
+  "showcase": {
+   "pause": "Pause video",
+   "play": "Play video"
+  },
   "trigger": {
    "modes": {
     "auto": {
@@ -825,6 +910,7 @@
   "copied": "Copied!",
   "openedAgo": "Opened {{time}}",
   "mergedAgo": "Merged {{time}}",
+  "mergedByAgo": "Merged by {{user}} {{time}}",
   "closedAgo": "Closed {{time}}",
   "createdAgo": "Created {{time}}",
   "copyBranchName": "Copy branch name",
@@ -857,6 +943,7 @@
   "somethingWentWrong": "Something went wrong while processing this PR",
   "connectionLostBanner": "Connection lost. Some data may be outdated.",
   "rateLimitedBanner": "{{provider}} API rate limit exceeded. Checks, reviewers, and comments may be missing or outdated.",
+  "rateLimitedReviewRetryBanner": "{{provider}} is rate limiting Devin Review. Review will retry automatically.",
   "prTooLargeBanner": "This pull request changes too many files for {{provider}} to load. Checks, reviewers, and comments may be missing or outdated.",
   "providerDataUnavailable": "Couldn't load this from {{provider}}. Try again in a few minutes.",
   "reviewThreadsUnavailable": "Couldn't load review comments. Try again in a few minutes.",
@@ -1002,11 +1089,21 @@
   "files": "Files",
   "floating": "Floating",
   "hideHighlights": "Hide highlights",
+  "summarizeTests": "Summarize tests",
   "fileTreeView": "File tree view",
   "guideView": "Guide view",
   "fileTreeOnLeft": "File tree on left",
   "layout": "Layout",
-  "hideWhitespace": "Hide whitespace",
+  "whitespaceChanges": "Whitespace changes",
+  "whitespaceAlwaysShow": "Always show",
+  "whitespaceAlwaysShowDescription": "Show in all diffs.",
+  "whitespaceAlwaysHide": "Always hide",
+  "whitespaceAlwaysHideDescription": "Hide in all diffs.",
+  "whitespaceHideThisDiffOnly": "Hide for this diff only",
+  "whitespaceShowThisDiffOnly": "Show for this diff only",
+  "whitespaceHideThisDiffShort": "Hide this diff",
+  "whitespaceShowThisDiffShort": "Show this diff",
+  "whitespaceThisDiffOnlyDescription": "Other diffs stay unchanged.",
   "hybrid": "Hybrid",
   "inline": "Inline",
   "join": "Join",
@@ -1020,8 +1117,7 @@
   "noRepoAccess": "Your {{provider}} account does not have write access to this repository.",
   "signIn": "Sign in",
   "unknown": "Unknown",
-  "signUp": "Sign up",
-  "nothingToCopy": "Nothing to copy"
+  "signUp": "Sign up"
  },
  "newVersionBanner": {
   "title": "A newer version of the analysis is available",
@@ -1051,7 +1147,17 @@
   "loadFailed": "Couldn't load the custom reviewers for this analysis.",
   "rerun": "Re-run",
   "rerunConflict": "Couldn't re-run: the pull request has new commits or an analysis is already in progress.",
-  "rerunFailed": "Couldn't re-run this reviewer."
+  "rerunFailed": "Couldn't re-run this reviewer.",
+  "scope": {
+   "devinReview": "Devin Review",
+   "summary_one": "Devin Review + {{count}} custom reviewer",
+   "summary_other": "Devin Review + {{count}} custom reviewers",
+   "ran": "Ran ({{count}})",
+   "findings": "Findings",
+   "didNotRun": "Did not run ({{count}})",
+   "failed": "Failed",
+   "skipped": "Skipped"
+  }
  },
  "mergeManager": {
   "pillRunning": "Autoapprover running",
@@ -1098,14 +1204,28 @@
   },
   "comment": {
    "approvalError": "I classified this pull request as safe to merge, but I couldn't post my approval. A person needs to approve it for now.",
+   "approvalRateLimited": "I classified this pull request as safe to merge, but I hit the code host's rate limit and couldn't post my approval. A person needs to approve it for now.",
    "approvalNotPosted": "I classified this pull request as safe to merge, but my approval wasn't posted on this commit.",
-   "ownPullRequest": "I classified this pull request as safe to merge, but I can't approve it, because it was opened by the same account I approve with. A person needs to approve it.",
+   "ownPullRequest": "This pull request is safe to approve, but Devin cannot approve its own pull requests.",
    "withdrawn": "I withdrew my earlier approval.",
-   "withdrawError": "I couldn't withdraw my earlier approval, so it may still be on the pull request."
+   "withdrawError": "I couldn't withdraw my earlier approval, so it may still be on the pull request.",
+   "withdrawRateLimited": "I hit the code host's rate limit and couldn't withdraw my earlier approval, so it may still be on the pull request."
+  },
+  "secondApp": {
+   "title": "Allow Devin to approve its own pull requests",
+   "description": "Install a second GitHub app for Devin Review.",
+   "askAdmin": "Ask your account admin to install a second GitHub app for Devin Review.",
+   "install": "Install",
+   "copyLink": "Copy link for admin"
   },
   "runningTooltip": "Devin Autoapprover is evaluating this pull request for approval.",
   "why": "Why?",
-  "collapse": "Collapse"
+  "collapse": "Collapse",
+  "trace": {
+   "open": "Trace",
+   "title": "Autoapprover trace",
+   "description": "Everything the Autoapprover recorded for this decision. Shown on staging only."
+  }
  },
  "landing": {
   "justLaunched": "Just launched: security review is now part of every Devin Review.",
@@ -1122,7 +1242,6 @@
   "askDevin": "Ask Devin questions about your PR",
   "askDevinDesc": "Integrates with Devin's agentic reasoning harness to answer any question about the PR or larger codebase.",
   "tryOnAnyPr": "Analyze your next PR for <emphasis>vulnerabilities</emphasis>",
-  "chatAnnotation": "Chat with Devin about this PR",
   "changesInPr": "Changes in PR",
   "securitySectionTitle": "Every code review is now a security review.",
   "securitySectionCoverage": "Automated vulnerability detection",
@@ -1195,13 +1314,9 @@
   "codeQualityCheckFailed": "Code quality check failed",
   "codeQualityCheckFailedDescription": "Code quality results could not be generated. Run the analysis again.",
   "noCodePatternIssuesFound": "No code quality issues found",
-  "noCodePatternIssuesToCopy": "No code quality issues to copy",
   "noVulnerabilitiesFound": "No vulnerabilities found",
   "noFlagsFound": "No flags found",
   "securityFindingsTooltip": "Security vulnerabilities and hardening suggestions",
-  "noBugsToCopy": "No unresolved bugs to copy",
-  "noVulnerabilitiesToCopy": "No unresolved vulnerabilities to copy",
-  "noFlagsToCopy": "No unresolved flags to copy",
   "outdatedBadgeTooltip": "Findings are from a previous commit",
   "customReviewer": "Custom reviewer",
   "reviewerSettings": "Reviewer settings",
@@ -1255,16 +1370,26 @@
   "needAdminPermission": "You need organization admin permissions to enable auto-fix.",
   "selectEnvironmentFirst": "Pick an environment in the composer on the home page first.",
   "startingSession": "Starting session…",
-  "willFixBugsOnceTooltip": "Devin will open a session to fix the bugs found in this PR.",
   "willFixBugsTooltip": "Devin will open a session to fix the bugs found in this PR and automatically fix any future bugs.",
   "fixWithDevin": "Fix with Devin",
+  "fixAllWithDevin": "Fix all with Devin",
+  "fixAllWithDevinTooltip": "Devin will triage the findings and determine which findings to fix, invalidate, or escalate to you.",
   "fixOptions": "More fix options",
   "fixAllMyPrs": "Automatically fix findings on all my PRs",
   "fixAllMyPrsDescription": "Devin will automatically triage the findings and decide whether to fix, validate, or escalate them to you.",
+  "orgCardTitle": "Fix findings on every PR automatically",
+  "orgCardBody": "On every PR in {{orgName}}, Devin will triage Devin Review findings and decide whether to fix, validate, or escalate them to you.",
+  "turnOnForOrg": "Turn on for {{orgName}}",
+  "turnOnForMyPrsOnly": "Turn on for my PRs only",
+  "myPrsCardTitle": "Fix findings on all my PRs automatically",
+  "myPrsCardBody": "On all your PRs, Devin will triage Devin Review findings and decide whether to fix, validate, or escalate them to you.",
+  "turnOnForMyPrs": "Turn on for my PRs",
   "findingsOnThisPr_one": "{{count}} finding on this PR",
   "findingsOnThisPr_other": "{{count}} findings on this PR",
   "askedDevinToFix": "Asked Devin to fix the findings",
+  "askedDevinToFixFinding": "Asked Devin to fix the finding",
   "failedToAskDevinToFix": "Couldn't ask Devin to fix the findings. Please try again.",
+  "failedToAskDevinToFixFinding": "Couldn't ask Devin to fix the finding. Please try again.",
   "failedToTurnOn": "Couldn't turn on automatic fixes. Please try again."
  },
  "comments": {
@@ -1363,8 +1488,6 @@
   "requestAdminInvite": "Request an admin to invite you",
   "ssoRequired": "Your {{provider}} account requires SSO authorization to access this organization. Please re-link your {{provider}} account.",
   "toReviewPR": "To analyze this pull request:",
-  "unifiedManageRepoAccess": "Manage repository access",
-  "unifiedNeedsRepoGrant": "You need access to this repository to analyze the pull request. Ask an account admin for access.",
   "installationSuspended": "Installation suspended",
   "enterpriseAdminGrant": "Enterprise - Admin must grant access",
   "configureRepoAccess": "Configure repository access in {{provider}}",
@@ -1413,6 +1536,10 @@
  },
  "stopBanner": {
   "auto_review_excluded": {
+   "line": "PR excluded from automatic review.",
+   "detail_one": "This PR matches the following exclusion rule, so Devin Review did not run automatically:",
+   "detail_other": "This PR matches the following exclusion rules, so Devin Review did not run automatically:",
+   "toggle": "Show details",
    "settings": "Settings",
    "title": "Automatic analysis skipped by an exception",
    "title_stepUp": "Devin Review did not run in this PR",
@@ -1461,6 +1588,11 @@
    "title_stepUp": "Devin Review: skip this push",
    "body": "Devin's automatic analysis runs once the merge conflicts are resolved. You can also run it manually now.",
    "body_stepUp": "Devin Review detected merge conflicts on this PR. Devin Review will resume once the merge conflicts are resolved."
+  },
+  "acu_limit_reached": {
+   "title": "ACU limit reached",
+   "body": "You've reached your ACU limit for this billing cycle, so Devin Review can't analyze this pull request.",
+   "request": "Request more ACUs"
   },
   "budget_reached": {
    "title": "Analysis paused: per-PR spend limit reached",
@@ -1538,6 +1670,7 @@
  "consumption": {
   "currentReview": "Current analysis",
   "totalAcuUsage": "Total ACU usage",
+  "totalUsage": "Total usage",
   "totalOnDemandUsage": "Total on-demand usage",
   "reviewsRan": "Analyses run",
   "size": "Size",
@@ -1634,6 +1767,8 @@
  },
  "diff": {
   "addComment": "Add a comment",
+  "commentOnLine": "Comment on {{file}} line {{line}}",
+  "commentOnOldLine": "Comment on {{file}} old line {{line}}",
   "fileOccurrence": "({{index}} of {{total}})",
   "imageBeforeAlt": "Before version",
   "imageAfterAlt": "After version",

@@ -15,8 +15,8 @@ fs.writeFileSync(path.join(app, 'product.json'), JSON.stringify({ version: 'test
 
 const registryName = 'chunk-entry-host-standalone-test.js';
 const indexName = 'chunk-entry-host-index-test.js';
-const registryOriginal = 'const Lu=[{code:`en`,label:`English`},{code:`ja`,label:`日本語`,translation:()=>import(`./chunk-ja-test.js`)}];function mR(){return localStorage.getItem(kB)||`en`}function Mf(){let t={en:{translation:Zu,review:Qu}};return ut.use(Xd).init({resources:t,lng:`en`,fallbackLng:`en`}),ut}export{Lu};\n';
-const indexOriginal = 'import{zf as Y}from"./chunk-entry-host-standalone-test.js";const flag=features.get(`enable-localization`);async function init(i){if(!i){to(`en`);return}to(i)}init(flag);function mount(l,I){return l.ready.then(()=>{I.render()})}\n';
+const registryOriginal = 'const Lu=[{code:`en`,label:`English`},{code:`ja`,label:`日本語`,translation:()=>import(`./chunk-ja-test.js`)}];function mR(){return localStorage.getItem(kB)||`en`}function Mf(){let t={en:{translation:Zu,review:Qu}};return ut.use(Xd).init({resources:t,lng:`en`,fallbackLng:`en`}),ut}export{Lu,ut as Kf};\n';
+const indexOriginal = 'import{Kf as oc}from"./chunk-entry-host-standalone-test.js";const flag=features.get(`enable-localization`);async function init(i){if(!i){to(`en`);return}to(i)}init(flag);function mount(s,I){return s.ready.then(()=>{I.render()})}\n';
 fs.writeFileSync(path.join(assets, registryName), registryOriginal, 'utf8');
 fs.writeFileSync(path.join(assets, indexName), indexOriginal, 'utf8');
 fs.writeFileSync(path.join(host, 'index.js'), `import{t as x}from"./assets/${indexName}";import"./assets/${registryName}";x();\n`, 'utf8');
@@ -44,7 +44,7 @@ assert.equal(fs.existsSync(path.join(assets, 'chunk-zh-fusion.js')), true);
 assert.equal(fs.existsSync(path.join(assets, 'chunk-zh-review-fusion.js')), true);
 assert.equal(fs.existsSync(path.join(assets, 'chunk-zh-dom-injector.js')), true);
 assert.match(indexPatched, /chunk-zh-dom-injector\.js/);
-assert.equal(indexPatched.includes('l.ready.then(async()=>{Y.isInitialized||await new Promise('), true);
+assert.equal(indexPatched.includes('s.ready.then(async()=>{oc.isInitialized||await new Promise('), true);
 assert.equal(indexPatched.includes('setInterval'), true);
 assert.equal(fs.existsSync(path.join(state, 'backups', 'webapp', 'backup-manifest.json')), true);
 

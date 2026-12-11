@@ -60,7 +60,7 @@ Windows 双击 `install-windows.bat` 或 `Devin-chinese.cmd` 一键安装；macO
 | macOS | 手动支持 | Node.js + 命令行 |
 | Linux | 手动支持 | Node.js + 命令行 |
 
-当前实测版本：**Devin Desktop 3.16.16 / 内核 1.141.2**。其他版本可能可用；如果补丁器提示锚点不存在，说明 Devin 打包结构已变化，需要更新适配。
+当前实测版本：**Devin Desktop 3.17.16 / 内核 1.141.2**。其他版本可能可用；如果补丁器提示锚点不存在，说明 Devin 打包结构已变化，需要更新适配。
 
 ## Windows 一键安装
 
